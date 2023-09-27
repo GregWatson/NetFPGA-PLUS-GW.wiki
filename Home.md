@@ -6,3 +6,5 @@ Modified:<br>
 <br>hw/lib/common/hdl/top.v - use AU250 instead of AU280 (I have AU250)
 <br>hw/projects/reference_switch/hw/tcl/reference_switch.tcl - suppress some warning messages after the first.
 
+<br>Error: application-specific initialization failed: couldn't load file "librdi_commontasks.so": libtinfo.so.5: cannot open shared object file: No such file or directory
+<br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
