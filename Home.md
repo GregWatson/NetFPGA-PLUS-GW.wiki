@@ -17,4 +17,6 @@ Modified:<br>
 <li> pcimem (https://github.com/billfarrow/pcimem)
 <li> To verify that the device has been installed correctly, enter the following Linux command in the terminal:
 <br> $ sudo lspci -vd 10ee:
+<li> Get status of the Alveo card (doesn't require netFPGA)
+<pre>$ xbmgmt examine</pre>
 </ul>
