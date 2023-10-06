@@ -19,4 +19,6 @@ Modified:<br>
 <pre>$ sudo lspci -vd 10ee:</pre>
 <li> Get status of the Alveo card (doesn't require netFPGA)
 <pre>$ xbmgmt examine</pre>
+<li>To get the MAC addresses for the Alveo card: (where 0000:01:00.0 is the PCIe BDF of your board - use xbmgmt examine)
+<pre>sudo /opt/xilinx/xrt/bin/xbmgmt examine --report platform --device 0000:01:00.0</pre>
 </ul>
