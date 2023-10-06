@@ -14,3 +14,5 @@ Modified:<br>
 
 <br> Useful debug tools
 <br> pcimem (https://github.com/billfarrow/pcimem)
+<br> To verify that the device has been installed correctly, enter the following Linux command in the terminal:
+<br> $ sudo lspci -vd 10ee:
