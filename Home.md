@@ -8,3 +8,9 @@ Modified:<br>
 
 <br>Error: application-specific initialization failed: couldn't load file "librdi_commontasks.so": libtinfo.so.5: cannot open shared object file: No such file or directory
 <br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
+
+<br>Useful Docs
+<br>https://github.com/Xilinx/open-nic/blob/main/OpenNIC_manual.pdf
+
+<br> Useful debug tools
+<br> pcimem (https://github.com/billfarrow/pcimem)
