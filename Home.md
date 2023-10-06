@@ -17,8 +17,8 @@ Modified:<br>
 <li> pcimem (https://github.com/billfarrow/pcimem)
 <li> To verify that the Alveo board is registering with the PCIe bus enter the following Linux command in the terminal:
 <pre>$ sudo lspci -vd 10ee:</pre>
-<li> Get status of the Alveo card (doesn't require netFPGA)
+<li> Get status (and PCIe BDF ID) of the Alveo card (doesn't require netFPGA)
 <pre>$ xbmgmt examine</pre>
-<li>To get the MAC addresses for the Alveo card: (where 0000:01:00.0 is the PCIe BDF of your board - use xbmgmt examine)
+<li>To get the MAC addresses for the Alveo card: (replace 0000:01:00.0 with the PCIe BDF of your board)
 <pre>sudo /opt/xilinx/xrt/bin/xbmgmt examine --report platform --device 0000:01:00.0</pre>
 </ul>
