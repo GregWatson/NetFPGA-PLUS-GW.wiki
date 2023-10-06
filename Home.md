@@ -21,4 +21,5 @@ Modified:<br>
 <pre>$ xbmgmt examine</pre>
 <li>To get the MAC addresses for the Alveo card: (replace 0000:01:00.0 with the PCIe BDF of your board)
 <pre>sudo /opt/xilinx/xrt/bin/xbmgmt examine --report platform --device 0000:01:00.0</pre>
+<li>Program the shell image - see https://docs.xilinx.com/r/en-US/ug1301-getting-started-guide-alveo-accelerator-cards/Programming-the-Shell-Partition-for-DFX-2RP-Platforms
 </ul>
