@@ -15,7 +15,7 @@ Modified:<br>
 <br> Useful debug tools
 <ul>
 <li> pcimem (https://github.com/billfarrow/pcimem)
-<li> To verify that the device has been installed correctly, enter the following Linux command in the terminal:
+<li> To verify that the Alveo board is registering with the PCIe bus enter the following Linux command in the terminal:
 <pre>$ sudo lspci -vd 10ee:</pre>
 <li> Get status of the Alveo card (doesn't require netFPGA)
 <pre>$ xbmgmt examine</pre>
