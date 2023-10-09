@@ -1,18 +1,19 @@
-Welcome to the NetFPGA-PLUS-GW wiki!
+# Welcome to the NetFPGA-PLUS-GW wiki!
 
-Modified:<br>
+## Things I had to change (from 2021 version) to be able to run designs
 <br>/tools/settings - use new version of tools.
 <br>hw/lib/common/constraints/au250_general.xdc - Some clock paths had changed (Xilinx IP) and some clock definitions were missing.
 <br>hw/lib/common/hdl/top.v - use AU250 instead of AU280 (I have AU250)
 <br>hw/projects/reference_switch/hw/tcl/reference_switch.tcl - suppress some warning messages after the first.
 
+## Errors encountered and possible fixes
 <br>Error: application-specific initialization failed: couldn't load file "librdi_commontasks.so": libtinfo.so.5: cannot open shared object file: No such file or directory
 <br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
 
-<br>Useful Docs
+## Useful Docs
 <br>https://github.com/Xilinx/open-nic/blob/main/OpenNIC_manual.pdf
 
-<br> Useful debug tools
+## Useful debug tools
 <ul>
 <li> pcimem (https://github.com/billfarrow/pcimem)
 <li> To verify that the Alveo board is registering with the PCIe bus enter the following Linux command in the terminal:
@@ -22,4 +23,12 @@ Modified:<br>
 <li>To get the MAC addresses for the Alveo card: (replace 0000:01:00.0 with the PCIe BDF of your board)
 <pre>sudo /opt/xilinx/xrt/bin/xbmgmt examine --report platform --device 0000:01:00.0</pre>
 <li>Program the shell image - see https://docs.xilinx.com/r/en-US/ug1301-getting-started-guide-alveo-accelerator-cards/Programming-the-Shell-Partition-for-DFX-2RP-Platforms
+</ul>
+
+## Programming the board
+Per Xilinx [KB article 71757](https://support.xilinx.com/s/article/71757?language=en_US) you may need to restore the board to its golden reference state under certain conditions:
+<ul>
+<li>Preparing to flash a different shell onto the card
+<li>Preparing to upgrade or change the version of XRT installed on the host
+<li>The card no longer appears on lspci after programming a custom image onto the card
 </ul>
