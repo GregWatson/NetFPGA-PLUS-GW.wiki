@@ -52,5 +52,46 @@ If you want to use xbflash to program the flash (not USB cable), but xbflash doe
 <ul>
 <li> Restore the golden image to the base. This image is old and will not match current XRT software.
 See [KB article 71757](https://support.xilinx.com/s/article/71757?language=en_US) for info on how to do this.
+<pre>e.g. $ sudo /opt/xilinx/xrt/bin/xbmgmt program --revert-to-golden --device 01:00.0</pre>
 <li> Update image to match Satellite Controller image (SC). See User Guide 1301 at https://docs.xilinx.com/r/en-US/ug1301-getting-started-guide-alveo-accelerator-cards/XRT-and-Deployment-Package-Installation-Procedures-on-Ubuntu
+<pre>e.g. sudo /opt/xilinx/xrt/bin/xbmgmt program --base --device 01:00.0</pre>
 </ul>
+After which you should see something like:
+<pre>
+sudo /opt/xilinx/xrt/bin/xbmgmt examine -d 01:00.0
+[sudo] password for gwatson: 
+
+--------------------------------------------
+[0000:01:00.0] : xilinx_u250_gen3x16_base_4
+--------------------------------------------
+Flash properties
+  Type                 : spi
+  Serial Number        : 213204938004
+
+Device properties
+  Type                 : u250
+  Name                 : AU250A64G
+  Config Mode          : 0x7
+  Max Power            : 225W
+
+Flashable partitions running on FPGA
+  Platform             : xilinx_u250_gen3x16_base_4
+  SC Version           : 4.6.21
+  Platform UUID        : F8DAC62E-49D9-B0AA-E9FC-6F260D9D0DFB
+  Interface UUID       : 807A580E-5F50-7D48-484D-26C2217AA787
+
+Flashable partitions installed in system
+  Platform             : xilinx_u250_gen3x16_base_4
+  SC Version           : 4.6.21
+  Platform UUID        : F8DAC62E-49D9-B0AA-E9FC-6F260D9D0DFB
+
+  Platform             : xilinx_u250_gen3x16_xdma_shell_4_1
+  Logic UUID           : 12C8FAFB-0632-499D-B1C0-C6676271B8A6
+  Interface UUID       : 807A580E-5F50-7D48-484D-26C2217AA787
+
+
+  Mac Address          : 00:0A:35:05:FE:80
+                       : 00:0A:35:05:FE:81
+
+</pre>
+Note that in the section "Flashable partitions installed in system" there is a base image (xilinx_u250_gen3x16_base_4) and a compatible shell image (xilinx_u250_gen3x16_xdma_shell_4_1).  If the shell image is not compatible with the base then you will not see a shell image listed.
