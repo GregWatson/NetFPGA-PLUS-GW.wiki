@@ -37,3 +37,11 @@ Per Xilinx [KB article 71757](https://support.xilinx.com/s/article/71757?languag
 <li>Preparing to upgrade or change the version of XRT installed on the host
 <li>The card no longer appears on lspci after programming a custom image onto the card
 </ul>
+
+### Programming Flash via PCIE (not the USB cable)
+<ul>
+<li> Create .mcs file from .bit file. (Use tcl command from within Vivado)
+<li> Program board (command assume BDF is 01:00:0 and Au250 board bar offset is 0x40000. You may need to restore the golden image to the flash if the current flash image does not support direct PCIe writes to the flash.
+<pre> sudo /opt/xilinx/xrt/bin/xbflash.qspi --primary <your_file.mcs> --card 01:00.0 --bar 0x0 --bar-offset 0x40000
+</pre>
+</ul>
