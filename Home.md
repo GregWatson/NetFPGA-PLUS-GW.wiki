@@ -46,8 +46,8 @@ Per Xilinx [KB article 71757](https://support.xilinx.com/s/article/71757?languag
 </pre>
 </ul>
 
-#### Restoring Golden Image and then updating to current XRT
-If the card is seen by PCIe but cannot be programmed using xbflash then you may need to restore the original golden image and then bring the SC image back up date to match your installed SC version.
+#### xbflash: Restoring Golden Image and then updating to current XRT
+If you want to use xbflash to program the flash (not USB cable), but xbflash does not see the card then you may need to restore the original golden image and then bring the SC image back up date to match your installed SC version. This should only happen if the base image does not provide PCIe access to the flash memory.
 <br>Note: this is a two-step operation: 
 <ul>
 <li> Restore the golden image to the base. This image is old and will not match current XRT software.
