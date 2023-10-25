@@ -41,7 +41,17 @@ Per Xilinx [KB article 71757](https://support.xilinx.com/s/article/71757?languag
 ### Programming Flash via PCIE (not the USB cable)
 <ul>
 <li> Create .mcs file from .bit file. (Use tcl command from within Vivado)
-<li> Program board (command assume BDF is 01:00:0 and Au250 board bar offset is 0x40000. You may need to restore the golden image to the flash if the current flash image does not support direct PCIe writes to the flash.
+<li> Program board (command assume BDF is 01:00:0 and Au250 board bar offset is 0x40000. (NOTE: You may need to restore the golden image to the flash if the current flash image does not support direct PCIe writes to the flash.)
 <pre> sudo /opt/xilinx/xrt/bin/xbflash.qspi --primary <your_file.mcs> --card 01:00.0 --bar 0x0 --bar-offset 0x40000
 </pre>
+</ul>
+
+#### Restoring Golden Image and then updating to current XRT
+If the card is seen by PCIe but cannot be programmed using xbflash then you may need to restore the original golden image and then bring the SC image back up date to match your installed SC version.
+<br>Note: this is a two-step operation: 
+<ul>
+<li> Restore the golden image to the base. This image is old and will not match current XRT software.
+See [KB article 71757](https://support.xilinx.com/s/article/71757?language=en_US) for info on how to do this.
+<li> Update image to match Satellite Controller image (SC).
+[User Guide 1301](https://docs.xilinx.com/r/en-US/ug1301-getting-started-guide-alveo-accelerator-cards/XRT-and-Deployment-Package-Installation-Procedures-on-Ubuntu)
 </ul>
