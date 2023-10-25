@@ -52,6 +52,5 @@ If the card is seen by PCIe but cannot be programmed using xbflash then you may 
 <ul>
 <li> Restore the golden image to the base. This image is old and will not match current XRT software.
 See [KB article 71757](https://support.xilinx.com/s/article/71757?language=en_US) for info on how to do this.
-<li> Update image to match Satellite Controller image (SC).
-[User Guide 1301](https://docs.xilinx.com/r/en-US/ug1301-getting-started-guide-alveo-accelerator-cards/XRT-and-Deployment-Package-Installation-Procedures-on-Ubuntu)
+<li> Update image to match Satellite Controller image (SC). See User Guide 1301 at https://docs.xilinx.com/r/en-US/ug1301-getting-started-guide-alveo-accelerator-cards/XRT-and-Deployment-Package-Installation-Procedures-on-Ubuntu
 </ul>
