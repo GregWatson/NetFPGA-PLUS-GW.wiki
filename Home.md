@@ -58,8 +58,7 @@ See [KB article 71757](https://support.xilinx.com/s/article/71757?language=en_US
 </ul>
 After which you should see something like:
 <pre>
-sudo /opt/xilinx/xrt/bin/xbmgmt examine -d 01:00.0
-[sudo] password for gwatson: 
+$ sudo /opt/xilinx/xrt/bin/xbmgmt examine -d 01:00.0
 
 --------------------------------------------
 [0000:01:00.0] : xilinx_u250_gen3x16_base_4
