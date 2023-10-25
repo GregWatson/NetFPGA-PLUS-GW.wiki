@@ -60,9 +60,8 @@ After which you should see something like:
 <pre>
 $ sudo /opt/xilinx/xrt/bin/xbmgmt examine -d 01:00.0
 
---------------------------------------------
 [0000:01:00.0] : xilinx_u250_gen3x16_base_4
---------------------------------------------
+
 Flash properties
   Type                 : spi
   Serial Number        : 213204938004
