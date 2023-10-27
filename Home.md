@@ -55,6 +55,8 @@ See [KB article 71757](https://support.xilinx.com/s/article/71757?language=en_US
 <pre>e.g. $ sudo /opt/xilinx/xrt/bin/xbmgmt program --revert-to-golden --device 01:00.0</pre>
 <li> Update image to match Satellite Controller image (SC). See User Guide 1301 at https://docs.xilinx.com/r/en-US/ug1301-getting-started-guide-alveo-accelerator-cards/XRT-and-Deployment-Package-Installation-Procedures-on-Ubuntu
 <pre>e.g. sudo /opt/xilinx/xrt/bin/xbmgmt program --base --device 01:00.0</pre>
+You can check the installed image version with
+<pre> xbmgmt examine -r platform </pre>
 </ul>
 After which you should see something like:
 <pre>
