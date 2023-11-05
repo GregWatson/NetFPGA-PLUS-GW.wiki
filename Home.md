@@ -11,7 +11,10 @@
 <br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
 
 ## Useful Docs
-<br>https://github.com/Xilinx/open-nic/blob/main/OpenNIC_manual.pdf
+<ul>
+<li>https://github.com/Xilinx/open-nic/blob/main/OpenNIC_manual.pdf
+<li>Explanation of the **base** and **shell** partitions used in Au250 : https://xilinx.github.io/XRT/master/html/platforms_partitions.html
+</ul>
 
 ## Useful debug tools
 <ul>
