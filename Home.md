@@ -98,3 +98,6 @@ Flashable partitions installed in system
 
 </pre>
 Note that in the section "Flashable partitions installed in system" there is a base image (xilinx_u250_gen3x16_base_4) and a compatible shell image (xilinx_u250_gen3x16_xdma_shell_4_1).  If the shell image is not compatible with the base then you will not see a shell image listed (see Xilinx User Guide UG1301).
+
+# Debugging ioctl issues
+Useful post: https://stackoverflow.com/questions/31698765/which-driver-is-handling-my-ioctl
