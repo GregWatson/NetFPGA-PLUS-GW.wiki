@@ -10,11 +10,11 @@
 
 ## Errors encountered and possible fixes
 <br>Error: application-specific initialization failed: couldn't load file "librdi_commontasks.so": libtinfo.so.5: cannot open shared object file: No such file or directory
-<br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
-<br>Problem running nf_test.py: version issue between scapy library and the cryptography library:
+<ul>
+<li><br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
+<li><br>Problem running nf_test.py: version issue between scapy library and the cryptography library:
 
-<br>
-ERROR: Loading module scapy.layers.ipsec
+<br>Error: ERROR: Loading module scapy.layers.ipsec
 <br> 
  `File "/usr/lib/python3/dist-packages/cryptography/hazmat/bindings/openssl/binding.py", line 77, in _openssl_assert`
    `raise InternalError(`
@@ -22,17 +22,9 @@ ERROR: Loading module scapy.layers.ipsec
 `another library that uses OpenSSL try disabling it before reporting a bug. Otherwise please file an issue at https://github.com/pyca/cryptography/issues with information on how to reproduce this. (`
 `[_OpenSSLErrorWithText(code=310378599, lib=37, reason=103, reason_text=b'error:12800067:DSO support routines::could not load the shared library'), _OpenSSLErrorWithText(code=310378599, lib=37, reas`
 `on=103, reason_text=b'error:12800067:DSO support routines::could not load the shared library'), _OpenSSLErrorWithText(code=126615813, lib=15, reason=786693, reason_text=b'error:078C0105:common libc`
-`rypto routines::init fail')])`
-   `while executing`
-`"exec $::env(PYTHON_BNRY) $::env(NF_DESIGN_DIR)/test/${test_name}/run.py"`
-   `invoked from within`
-`"set output [exec $::env(PYTHON_BNRY) $::env(NF_DESIGN_DIR)/test/${test_name}/run.py]"`
-   `(file "../../../projects/reference_dma/hw/tcl/reference_dma_sim.tcl" line 248)`
-`INFO: [Common 17-206] Exiting Vivado at Thu Feb  1 10:50:51 2024...`
-`make: *** [Makefile:52: sim] Error 1`
 
 <br> Solution: use latest versions of the libraries. such as (Jan 2024) Python 3.10.12, pip 23.3.2, cryptograph 41.0.7
-
+</ul>
 
 ## Useful Docs
 <ul>
