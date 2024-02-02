@@ -9,12 +9,12 @@
 <br>hw/projects/reference_switch/hw/tcl/reference_switch.tcl - suppress some warning messages after the first.
 
 ## Errors encountered and possible fixes
-<br>Error: application-specific initialization failed: couldn't load file "librdi_commontasks.so": libtinfo.so.5: cannot open shared object file: No such file or directory
 <ul>
-<li><br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
-<li><br>Problem running nf_test.py: version issue between scapy library and the cryptography library:
+<li>Error: application-specific initialization failed: couldn't load file "librdi_commontasks.so": libtinfo.so.5: cannot open shared object file: No such file or directory
+<br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
+<li>Error: Problem running nf_test.py: version issue between scapy library and the cryptography library:
 
-<br>Error: ERROR: Loading module scapy.layers.ipsec
+<br>ERROR: Loading module scapy.layers.ipsec
 <br> 
  `File "/usr/lib/python3/dist-packages/cryptography/hazmat/bindings/openssl/binding.py", line 77, in _openssl_assert`
    `raise InternalError(`
@@ -23,7 +23,7 @@
 `[_OpenSSLErrorWithText(code=310378599, lib=37, reason=103, reason_text=b'error:12800067:DSO support routines::could not load the shared library'), _OpenSSLErrorWithText(code=310378599, lib=37, reas`
 `on=103, reason_text=b'error:12800067:DSO support routines::could not load the shared library'), _OpenSSLErrorWithText(code=126615813, lib=15, reason=786693, reason_text=b'error:078C0105:common libc`
 
-<br> Solution: use latest versions of the libraries. such as (Jan 2024) Python 3.10.12, pip 23.3.2, cryptograph 41.0.7
+<br>Fix: use latest versions of the libraries. such as (Jan 2024) Python 3.10.12, pip 23.3.2, cryptograph 41.0.7
 </ul>
 
 ## Useful Docs
