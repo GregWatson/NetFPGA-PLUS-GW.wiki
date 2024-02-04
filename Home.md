@@ -24,8 +24,10 @@
 `on=103, reason_text=b'error:12800067:DSO support routines::could not load the shared library'), _OpenSSLErrorWithText(code=126615813, lib=15, reason=786693, reason_text=b'error:078C0105:common libc`
 
 <br>Fix: use latest versions of the libraries. such as (Jan 2024) Python 3.10.12, pip 23.3.2, cryptograph 41.0.7
+
 <li>Error: I created a new library module in hw/lib/std but the simulation never located it.
-<br>Fix: New modules in hw/lib need to be added to the top level Makefile in your $NFPLUS_FOLDER
+<br>Fix: New modules in hw/lib need to be added to the top level Makefile in your $NFPLUS_FOLDER so that they are recompiled.
+<br>Fix: Make sure to add the new module name to hw/projects/<your_project>/hw/tcl/<your_project>_sim.tcl
 </ul>
 
 ## Useful Docs
