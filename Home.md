@@ -27,8 +27,9 @@
 
 <li>Error: I created a new library module in hw/lib/std but the simulation never located it.
 <br>Fix: New modules in hw/lib need to be added to the top level Makefile in your $NFPLUS_FOLDER so that they are recompiled.
-<br>Fix: Add the new module name to hw/projects/$NF_PROJECT_NAME/hw/tcl/$NF_PROJECT_NAME_sim.tcl
+<br>Fix: Add the new module name to hw/projects/$NF_PROJECT_NAME/hw/tcl/$(NF_PROJECT_NAME)_sim.tcl
 <br>Fix: Add the new module name to hw/projects/$NF_PROJECT_NAME/hw/tcl/export_registers.tcl   (in DEF_LIST)
+<br>Fix: Update the IP_ASSIGNMENT section in hw/projects/$NF_PROJECT_NAME/hw/tcl/$(NF_PROJECT_NAME)_defines.tcl
 </ul>
 
 ## Useful Docs
