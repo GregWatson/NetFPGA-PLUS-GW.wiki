@@ -127,3 +127,6 @@ Note that in the section "Flashable partitions installed in system" there is a b
 
 # Debugging ioctl issues
 Useful post: https://stackoverflow.com/questions/31698765/which-driver-is-handling-my-ioctl
+
+# Using Intel's DPDK library for faster throughput
+See https://github.com/Xilinx/open-nic-dpdk for how to install DPDK and update the DPDK drivers to patch the QDMA drivers used by Xilinx.
