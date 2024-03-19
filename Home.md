@@ -1,12 +1,15 @@
 # Welcome to the NetFPGA-PLUS-GW wiki!
 
+This is a wiki for my work on NetFPGA-PLUS - see https://github.com/NetFPGA/NetFPGA-PLUS/wiki for the base repo.
+<br>This is just a list of various things I found useful when bringing up NetFPGA-PLUS.
+
 ## Things I had to change (from 2021 version) to be able to run designs
 <br>/tools/settings - use new version of tools.
 <br>hw/lib/common/constraints/au250_general.xdc - Some clock paths had changed (Xilinx IP) and some clock definitions were missing.
 <br>hw/lib/common/hdl/top.v - use AU250 instead of AU280 (I have AU250)
 
 ## Things I changed to make my life easier (optional)
-<br>hw/projects/reference_switch/hw/tcl/reference_switch.tcl - suppress some warning messages after the first.
+<br>hw/projects/reference_switch/hw/tcl/reference_switch.tcl - suppress subsequent warning messages after the first instance of the warning.
 
 ## Errors encountered and possible fixes
 <ul>
