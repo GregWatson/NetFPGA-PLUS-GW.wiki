@@ -134,5 +134,5 @@ See https://github.com/Xilinx/open-nic-dpdk for how to install DPDK and update t
 ## Getting DPDK working
 In general I just followed the instructions int he open-nic-dpdk page.
 ### Bind error
-<br>When using dpdk-devbind.py to bind to the board I initially got a bind error and dmesg reported 'Error -22'.
+When using dpdk-devbind.py to bind to the board I initially got a bind error and dmesg reported 'Error -22'.
 <br>FIX: Enable Vt-d support for the CPU in the BIOS.
