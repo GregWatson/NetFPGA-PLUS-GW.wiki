@@ -130,3 +130,8 @@ Useful post: https://stackoverflow.com/questions/31698765/which-driver-is-handli
 
 # Using Intel's DPDK library for faster throughput
 See https://github.com/Xilinx/open-nic-dpdk for how to install DPDK and update the DPDK drivers to patch the QDMA drivers used by Xilinx.
+
+## Getting DPDK working
+In general I just followed the instructions int he open-nic-dpdk page.
+<br>When using dpdk-devbind.py to bind to the board I initially got a bind error and dmesg reported 'Error -22'.
+<br>FIX: Enable Vt-d support for the CPU in the BIOS.
