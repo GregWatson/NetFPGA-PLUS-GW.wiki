@@ -136,3 +136,10 @@ In general I just followed the instructions int he open-nic-dpdk page.
 ### Bind error
 When using dpdk-devbind.py to bind to the board I initially got a bind error and dmesg reported 'Error -22'.
 <br>FIX: Enable Vt-d support for the CPU in the BIOS.
+<br><br>Once working then, after power-on, the only commands needed are to load the vfio-pc driver and bind the card to the driver:
+<br>
+<pre>
+sudo modprobe vfio-pci
+sudo /home/gwatson/dpdk-20.11/usertools/dpdk-devbind.py -b vfio-pci 01:00.0 01:00.1
+</pre>
+
