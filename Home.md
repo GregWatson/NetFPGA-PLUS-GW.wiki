@@ -165,5 +165,7 @@ SDevice:        Device [0007]
 Driver: vfio-pci
 IOMMUGroup:     2
 </pre>
+Note that the Class reported is the Class (05) and the Subclass (80).
+<br>Comment: PCI Class 05 is for Memory devices - Class 02 is Network devices. So not sure why this is not 02.
 </ul>
 
