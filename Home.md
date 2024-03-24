@@ -144,5 +144,26 @@ sudo modprobe vfio-pci
 sudo /home/gwatson/dpdk-20.11/usertools/dpdk-devbind.py -b vfio-pci 01:00.0 01:00.1
 </pre>
 <li> dpdk-devbind.py doesn't bind my design
+dpdk-devbind.py worked fine binding the base onic-shell design (i.e. building from the onic-shell github repo), but would not bind to my NetFPGA design:
+<pre>
+$ sudo /home/gwatson/dpdk-20.11/usertools/dpdk-devbind.py -b vfio-pci 01:00.0 01:00.1
+...
+ValueError: Unknown device: 0000:01:00.0. Please specify device in "bus:slot.func" format
+</pre> 
+This occurs because the install instructions for DPDK (both the main DPDK site and open-nic-dpdk) suggests adding the line
+<pre>
+qdma = {'Class: '02', 'Vendor': '10ee', 'Device': '903f,913f', 'SVendor': None, 'SDevice': None}
+</pre>
+to dpdk-devbind.py. This is so the correct driver can be mapped to the card. But the default PCI Class in the NetFPGA-PLUS tree is '05'. You can find the Class of your design by running this command once you have a card with loaded bitfile (restart after programming):
+<pre>$ lspci -Dvmmnnk -d 10ee:
+Slot:   0000:01:00.0
+Class:  Memory controller [0580]
+Vendor: Xilinx Corporation [10ee]
+Device: Device [903f]
+SVendor:        Xilinx Corporation [10ee]
+SDevice:        Device [0007]
+Driver: vfio-pci
+IOMMUGroup:     2
+</pre>
 </ul>
 
