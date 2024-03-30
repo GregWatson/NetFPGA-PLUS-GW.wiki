@@ -128,5 +128,3 @@ Note that in the section "Flashable partitions installed in system" there is a b
 # Debugging ioctl issues
 Useful post: https://stackoverflow.com/questions/31698765/which-driver-is-handling-my-ioctl
 
-# Using Intel's DPDK library for faster throughput
-[Using DPDK](https://github.com/GregWatson/NetFPGA-PLUS-GW/wiki/Using-DPDK)
