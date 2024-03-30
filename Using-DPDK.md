@@ -2,7 +2,11 @@
 See https://github.com/Xilinx/open-nic-dpdk for how to install DPDK and update the DPDK drivers to patch the QDMA drivers used by Xilinx.
 
 ## Getting DPDK working
-In general I just followed the instructions int he open-nic-dpdk page.
+
+### Install
+In general, just follow the instructions on the open-nic-dpdk page.
+
+
 ### Bind errors (using dpdk-devbind.py)
 <ul>
 <li>When using dpdk-devbind.py to bind to the board I initially got a bind error and dmesg reported 'Error -22'.
@@ -37,4 +41,47 @@ IOMMUGroup:     2
 </pre>
 Note that the Class reported is the Class (05) and the Subclass (80).
 <br>Comment: PCI Class 05 is for Memory devices - Class 02 is Network devices. So not sure why this is not 02.
+</ul>
+
+### Checking it's OK.
+Run it against the open-nic-shell design which supports the QDMA interface:
+<ul>
+<li> Build the open-nic-shell design using Vivado, and load the generated bit file onto the Alveo board.
+<li> Soft Reboot the computer
+<li> Load the driver
+<pre>sudo modprobe vfio-pci
+</pre>
+<li>Use the devbind untility in the DPDK build to bind the Alveo board to the vfio-pci driver:
+<pre>sudo /home/gwatson/dpdk-20.11/usertools/dpdk-devbind.py -b vfio-pci 01:00.0 01:00.1
+</pre>
+<li>CHeck that the driver is bound to the board:
+<pre>$ sudo /home/gwatson/dpdk-20.11/usertools/dpdk-devbind.py -s
+Network devices using DPDK-compatible driver
+============================================
+0000:01:00.0 'Device 903f' drv=vfio-pci unused=
+0000:01:00.1 'Device 913f' drv=vfio-pci unused=
+</pre>
+<li>Then you can run the qdma-testapp that comes with DPDK
+<pre>
+$ sudo ./examples/qdma_testapp/build/qdma_testapp
+QDMA testapp rte eal init...
+EAL: Detected 6 lcore(s)
+EAL: Detected 1 NUMA nodes
+EAL: Multi-process socket /var/run/dpdk/rte/mp_socket
+EAL: Selected IOVA mode 'VA'
+EAL: No available hugepages reported in hugepages-2048kB
+EAL: Probing VFIO support...
+EAL: VFIO support initialized
+EAL:   Invalid NUMA socket, default to 0
+EAL:   using IOMMU type 1 (Type 1)
+EAL: Probe PCI driver: net_qdma (10ee:903f) device: 0000:01:00.0 (socket 0)
+PMD: QDMA PMD VERSION: 2020.2.1
+EAL:   Invalid NUMA socket, default to 0
+EAL: Probe PCI driver: net_qdma (10ee:913f) device: 0000:01:00.1 (socket 0)
+EAL: No legacy callbacks, legacy socket not created
+Ethernet Device Count: 2
+Logical Core Count: 6
+xilinx-app>
+</pre>
+Note: this does not have hugepages enabled - you will want to do that if your goal is high throughput. 
 </ul>
