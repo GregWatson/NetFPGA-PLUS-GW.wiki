@@ -1,5 +1,7 @@
 # Using Intel's DPDK library for faster throughput
 See https://github.com/Xilinx/open-nic-dpdk for how to install DPDK and update the DPDK drivers to patch the QDMA drivers used by Xilinx.
+<br>
+See https://xilinx.github.io/dma_ip_drivers/master/QDMA/DPDK/html/userguide.html for information on the QDMA DPDK driver.
 
 ## Getting DPDK working
 
