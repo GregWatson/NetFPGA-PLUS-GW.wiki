@@ -5,7 +5,7 @@
 <li>See https://xilinx.github.io/dma_ip_drivers/master/QDMA/DPDK/html/userguide.html for information on the QDMA DPDK driver.
 <li> For the most detail on the QDMA subsystem itself see the Xilinx Online Documentation:
 <br>QDMA Subsystem for PCI Express v4.0 Product Guide, Vivado Design Suite, PG302 (v4.0) May 20, 2022
-<br> This explains detail;s of Internal versus Bypass mode, the structure of the Descriptor rings, etc.
+<br> This explains details such as Internal versus Bypass mode, the structure of the Descriptor rings, Queue sets, etc.
 </ul>
 ## Getting DPDK working
 
