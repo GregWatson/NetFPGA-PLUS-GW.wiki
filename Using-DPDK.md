@@ -93,10 +93,11 @@ xilinx-app>
 Note: this does not have hugepages enabled - you will want to do that if your goal is high throughput. 
 </ul>
 
-### Debugging QDMA
+# Debugging QDMA
 If you need to use the QDMA debug registers, then they must be enabled in synthesis.
 <br>
 In open-nic-shell/src/qdma_subsystem/vivado_ip/qdma_no_sriov_au250.tcl add the lines:
-`# Enable following line if you want to instantiate QDMA debug registers (_DBG_)`
-`set_property CONFIG.debug_mode {DEBUG_REG_ONLY} [get_ips $qdma]`
+<br>
+`# Enable following line if you want to instantiate QDMA debug registers (_DBG_)
+set_property CONFIG.debug_mode {DEBUG_REG_ONLY} [get_ips $qdma]`
 
