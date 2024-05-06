@@ -40,6 +40,7 @@ This is a wiki for my work on NetFPGA-PLUS - see https://github.com/NetFPGA/NetF
 <li>https://github.com/Xilinx/open-nic/blob/main/OpenNIC_manual.pdf
 <li>Explanation of the <b>base</b> and <b>shell</b> partitions used in Au250 : <a href=https://xilinx.github.io/XRT/master/html/platforms_partitions.html> XRT information</a>
 <li>Explanation of how/where <a href=https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Registers-Infrastrcture>registers are defined and the build flow</a>.
+<li>The Au250 board uses a xcu250-figd2104-2l-e part.
 </ul>
 
 ## Useful debug tools
