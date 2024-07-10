@@ -60,8 +60,13 @@ source /tools/Xilinx/Vivado/2020.2/settings64.sh
 
 4. Please follow the CAM instructions in the [Building Your First Project page](https://github.com/NetFPGA/NetFPGA-PLUS/wiki/Building-Your-First-Project).
  **Note**: The CAM core must be generated prior to running this project.
-      
-5. Program the FPGA with the right bitfile using xsdb (Xilinx tool).
+
+5.Compile the project.
+<pre>
+$ make -C $NF_DESIGN_DIR/hw
+</pre>
+
+6. Program the FPGA with the right bitfile using xsdb (Xilinx tool).
 
  * If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
 ```
@@ -78,13 +83,13 @@ source /tools/Xilinx/Vivado/2020.2/settings64.sh
 </pre>
  On the xsdb console, use `fpga -f reference_switch.bit` to program the FPGA with the bitfile. Reboot the machine. 
 
-6. Check if the bit file is loaded using the following command. 
+7. Check if the bit file is loaded using the following command. 
 <pre>
 [root@nf-test109 scripts]# lspci –vxx | grep Xilinx
 </pre>
  If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as mentioned earlier.
 
-7. Build the driver for the NetFPGA PLUS board.
+8. Build the driver for the NetFPGA PLUS board.
 ```
 [root@nf-test109 ]# cd ${NFPLUS_FOLDER}/sw/driver/
 [root@nf-test109 ]# make
@@ -93,7 +98,7 @@ source /tools/Xilinx/Vivado/2020.2/settings64.sh
 
  Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
 
-8. Running the test
+9. Running the test
 
  The top level file <tt>nf_test.py</tt> file can be found inside <tt>NetFPGA-PLUS-dev/tools/scripts</tt>. Tests are run using the <tt>nf_test.py</tt> command followed by the arguments indicating if it is a hardware or simulation test and what is the specific test that we would like to run. So when running the test, test mode should be specified (<tt>sim</tt> or <tt>hw</tt>). For instance:
 <pre>
