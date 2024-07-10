@@ -7,9 +7,7 @@ hw/projects/reference_dma
 
   * NetFPGA-PLUS Specific cores
     * [xilinx open-nic-shell](https://github.com/Xilinx/open-nic-shell)
-    * [switch_output_port_lookup](https://github.com/NetFPGA/NetFPGA-PLUS/wiki/Learning-Switch-Output-Port-Lookup)
-    * [output_queues](https://github.com/NetFPGA/NetFPGA-PLUS/wiki/NIC-Output-Port-Lookup)
-    * [input_arbiter](https://github.com/NetFPGA/NetFPGA-PLUS/wiki/Input-Aribter)
+    * nf_data_sink
 
 ## Software
 
