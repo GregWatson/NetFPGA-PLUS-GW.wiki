@@ -1,4 +1,4 @@
-# Name
+## Name
 reference_dma
-# Location
+## Location
 hw/projects/reference_dma
