@@ -104,6 +104,7 @@ will generate a binary called pkt_send.
 [root@nf-test109 ]# sudo ./pkt_send -z
 AXI clock:  339.27 MHz
 AXIS clock: 339.27 MHz
+</pre>
 
 ** or get the performance for a particular packet size:
 <pre>
