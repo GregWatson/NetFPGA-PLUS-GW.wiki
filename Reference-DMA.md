@@ -60,7 +60,7 @@ $ make -C $NF_DESIGN_DIR/hw
 
  * If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
 ```
-[root@nf-test109 reference_switch]# cd bitfiles
+[root@nf-test109 reference_dma]# cd bitfiles
 [root@nf-test109 bitfiles]# xsdb
 ```
  On the xsdb console, use `fpga -f reference_dma.bit` to program the FPGA with the bitfile. Reboot the machine (do *NOT* power cycle). 
@@ -91,22 +91,32 @@ To compile a driver you must have the correct header files installed that match 
 
 9. Running the test
 
-
-
- The top level file <tt>nf_test.py</tt> file can be found inside <tt>NetFPGA-PLUS-dev/tools/scripts</tt>. Tests are run using the <tt>nf_test.py</tt> command followed by the arguments indicating if it is a hardware or simulation test and what is the specific test that we would like to run. So when running the test, test mode should be specified (<tt>sim</tt> or <tt>hw</tt>). For instance:
+* Compile the test application. This is in <tt>NetFPGA-PLUS/sw/app/pkt_send</tt>.
 <pre>
-[root@nf-test109 scripts]#./nf_test.py hw --major learning --minor sw 
+[root@nf-test109 ]# cd $NFPLUS_FOLDER/sw/app/pkt_send
+[root@nf-test109 ]# make
 </pre>
-or
+will generate a binary called pkt_send.
+
+* Run the test app.
+** For example: use the app to see the actual clock frequencies used on the card:
 <pre>
-[root@nf-test109 scripts]#./nf_test.py sim --major learning --minor sw 
+[root@nf-test109 ]# sudo ./pkt_send -z
+AXI clock:  339.27 MHz
+AXIS clock: 339.27 MHz
+
+** or get the performance for a particular packet size:
+<pre>
+[root@nf-test109 ]# sudo ./pkt_send -b 1000 -n 100000
+Performance was 25182.5 Mbps ( 25.18 Gbps)
 </pre>
- For a complete list of arguments type <tt>./nf_test.py --help</tt>.
+
+** Use the -h option to see how to use the app.
 
 You can find more information related to hardware and simulation tests here: 
 * [Simulation tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Simulations)
 * [HW tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Hardware-Tests). 
 
-The test infrastructure is based on the python. You can find the tests inside the <tt>projects/{project_name}/test</tt> folder.
+The test infrastructure is based on Python. You can find the tests inside the <tt>projects/{project_name}/test</tt> folder.
 
 
