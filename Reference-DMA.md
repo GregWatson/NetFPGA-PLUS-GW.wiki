@@ -99,20 +99,20 @@ To compile a driver you must have the correct header files installed that match 
 will generate a binary called pkt_send.
 
 * Run the test app.
-** For example: use the app to see the actual clock frequencies used on the card:
+  For example: use the app to see the actual clock frequencies used on the card:
 <pre>
 [root@nf-test109 ]# sudo ./pkt_send -z
 AXI clock:  339.27 MHz
 AXIS clock: 339.27 MHz
 </pre>
 
-** or get the performance for a particular packet size:
+ Or get the performance for a particular packet size:
 <pre>
 [root@nf-test109 ]# sudo ./pkt_send -b 1000 -n 100000
 Performance was 25182.5 Mbps ( 25.18 Gbps)
 </pre>
 
-** Use the -h option to see how to use the app.
+* Use the -h option to see how to use the app.
 
 You can find more information related to hardware and simulation tests here: 
 * [Simulation tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Simulations)
