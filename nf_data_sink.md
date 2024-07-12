@@ -20,7 +20,7 @@ AXI4-Stream
 
 AXI-Lite 
 
-## Busses
+## Buses
 
 S_AXIS:  Slave AXI4-Stream bus, Variable width. The bus to be monitored.
 
