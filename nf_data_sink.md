@@ -87,10 +87,10 @@ In order to obtain an accurate measurement, all of the counters must be sampled 
 So the sequence of operations is:
 1. Write 1 to the ENABLE register
 2. Start sending packet data
-3. Read the performance data at any time by doing:
-* Write 3 to the ENABLE register (write 1 to bits 0 and 1)
-* Read the PKTIN, BYTESIN and TIME counters. These will all have been sampled at the same clock.
-* repeat as often as needed.
+3. Sample the performance data at any time and continue counting:
+* Write 3 to the ENABLE register (write 1 to bits 0 and 1). This samples the counters but does not interrupt counting.
+* Read the PKTIN, BYTESIN, and TIME counters. These will all have been sampled at the same clock.
+* Repeat from 3. as needed.
 4. Write 0 to ENABLE to disable the block and reset all registers.
 
 *NOTE* The nf_data_sink block *must* receive at least one packet before you can sample the registers.
