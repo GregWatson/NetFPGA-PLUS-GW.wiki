@@ -56,22 +56,15 @@ source /tools/Xilinx/Vivado/2023.2/settings64.sh
 $ make -C $NF_DESIGN_DIR/hw
 </pre>
 
-6. Program the FPGA with the right bitfile using xsdb (Xilinx tool).
+6. Program the FPGA with the design bitfile using xsdb (Xilinx tool).
 
- * If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
-```
-[root@nf-test109 reference_dma]# cd bitfiles
-[root@nf-test109 bitfiles]# xsdb
-```
- On the xsdb console, use `fpga -f reference_dma.bit` to program the FPGA with the bitfile. Reboot the machine (do *NOT* power cycle). 
-
- * If you want to create your own bitfile and run the Hardware tests:
+ To create your own bitfile and run the Hardware tests:
 <pre>
 [root@nf-test109 reference_dma]# make
 [root@nf-test109 reference_dma]# cd bitfiles
 [root@nf-test109 bitfiles]# xsdb
 </pre>
- On the xsdb console, use `fpga -f reference_switch.bit` to program the FPGA with the bitfile. Reboot the machine. 
+ On the xsdb console, use `fpga -f reference_switch.bit` to program the FPGA with the bitfile. Reboot the machine (do *NOT* power cycle). 
 
 7. Check if the bit file is loaded using the following command. 
 <pre>
@@ -79,13 +72,15 @@ $ make -C $NF_DESIGN_DIR/hw
 </pre>
  If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as mentioned earlier.
 
-8. Build the driver for the NetFPGA PLUS board.
+8. Build the Linux driver for the NetFPGA PLUS board.
 ```
 [root@nf-test109 ]# cd ${NFPLUS_FOLDER}/sw/driver/
 [root@nf-test109 ]# make
 [root@nf-test109 ]# insmod open-nic-driver/onic.ko
 ```
-To compile a driver you must have the correct header files installed that match your kernel.
+To compile the driver you must have the correct header files installed that match your kernel.
+
+* Run `lsmod | grep onic` which should print the word "onic" if the onic driver has been loaded. 
 
  Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
 
