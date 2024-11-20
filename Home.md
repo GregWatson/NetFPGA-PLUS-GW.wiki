@@ -13,6 +13,10 @@ This is a wiki for my work on NetFPGA-PLUS - see https://github.com/NetFPGA/NetF
 
 ## Errors encountered and possible fixes
 <ul>
+<li>CMAC licensing.
+<br>You need a license for the 100G MAC. It is free but you must sign up and download it (You will need to sign in and complete a registration form for the license)
+<br>Make sure XILINXD_LICENSE_FILE variable points to the license file (.lic)
+<br>Still have issues: look on the AMD Community Forum site under Installation And Licensing.
 <li>Error: application-specific initialization failed: couldn't load file "librdi_commontasks.so": libtinfo.so.5: cannot open shared object file: No such file or directory
 <br>Fix: https://support.xilinx.com/s/article/76585?language=en_US
 <li>Error: Problem running nf_test.py: version issue between scapy library and the cryptography library:
