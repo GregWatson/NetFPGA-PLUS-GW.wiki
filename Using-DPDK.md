@@ -92,6 +92,11 @@ xilinx-app>
 </pre>
 Note: this does not have hugepages enabled - you will want to do that if your goal is high throughput. 
 </ul>
+Set up a port:
+<pre>
+port_init 0 16 8 256 1024
+port_init 1 16 8 256 1024
+</pre>
 
 # Debugging QDMA
 If you need to use the QDMA debug registers, then they must be enabled in synthesis.
