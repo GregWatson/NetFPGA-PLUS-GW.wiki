@@ -97,7 +97,11 @@ Set up a port:
 port_init 0 16 8 256 1024
 port_init 1 16 8 256 1024
 </pre>
-
+or just read or write some registers
+<pre>
+reg_read 0 2 0x100140
+reg_write 0 2 0x100140 0xff
+</pre>
 # Debugging QDMA
 If you need to use the QDMA debug registers, then they must be enabled in synthesis.
 <br>
